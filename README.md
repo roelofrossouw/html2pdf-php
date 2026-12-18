@@ -23,7 +23,7 @@ the command-line program.
 
 ## Installing
 
-### Ubuntu (22.04, 24.04 and 26.04)
+### Ubuntu 26.04
 
 From the simply-cpp apt repository:
 
@@ -32,7 +32,7 @@ curl -fsSL https://apt.roelof.co.za/setup.sh | bash
 sudo apt -y install html2pdf-php
 ```
 
-The package is built for the PHP each Ubuntu release ships (8.1, 8.3 and 8.5).
+The package is built for the PHP Ubuntu 26.04 ships (8.5).
 Installing it enables the extension for every SAPI (`phpenmod`) and restarts
 php-fpm when it's running; removing it does the reverse. Using Apache's
 mod_php instead? Reload Apache once: `sudo systemctl reload apache2`.
@@ -87,9 +87,10 @@ $pdf->save('/tmp/report.pdf');
 
 In a header or footer, `#Page#` and `#ToPage#` become "page 3 of 7", and
 `#section#`, `#subsection#` and `#subtitle#` show where the reader is. In the
-content, each `<section>` starts a new page and gets a line in the table of
-contents; `page-break-before: always` and `page-break-inside: avoid` work as in
-print CSS.
+content, `<section>Title</section>` starts a new page and gives the table of
+contents the entry "Title". It's an invisible marker, not a wrapper: what's
+inside it isn't shown, so put the page's content after it, not in it.
+`page-break-before: always` and `page-break-inside: avoid` work as in print CSS.
 
 ### All the options
 
